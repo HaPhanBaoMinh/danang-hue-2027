@@ -4,397 +4,233 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đà Nẵng · Hội An · Huế — 29/12 → 03/01</title>
-<meta name="description" content="Lịch trình chuyến đi Đà Nẵng, Hội An, Huế dịp Tết Dương lịch 2027">
+<meta name="description" content="Cẩm nang chuyến đi Đà Nẵng, Hội An, Huế dịp Tết Dương lịch 2027">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#faf7f2; --card:#fff; --ink:#1f2328; --muted:#5f6670; --line:#e8e2d8;
-    --dn:#0e7490; --ha:#c2410c; --hue:#7e22ce; --gold:#b45309;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#14161a; --card:#1d2026; --ink:#e8e6e3; --muted:#a3a8b0; --line:#2e323a;
-      --dn:#22b8cf; --ha:#fb8c4c; --hue:#c084fc; --gold:#f5b642; }
-  }
+  :root{--paper:#f7f2e8;--ink:#2d2924;--soft:#6f675d;--rule:#d9cfbe;--accent:#8a5a3b}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  a{color:inherit}
-  .wrap{max-width:920px;margin:0 auto;padding:0 18px}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 'Lora',Georgia,serif}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-color:var(--accent);color:var(--accent)}
+  .page{max-width:640px;margin:0 auto;padding:0 24px}
+  .label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.15;margin:0}
+  .orn{text-align:center;color:var(--accent);letter-spacing:.6em;margin:0;font-size:14px}
 
-  header.hero{
-    background:linear-gradient(135deg,#0e7490 0%,#c2410c 55%,#7e22ce 100%);
-    color:#fff;padding:56px 0 40px;
+  /* cover */
+  .cover{min-height:min(92vh,760px);display:flex;flex-direction:column;justify-content:center;text-align:center;padding:64px 0;border-bottom:1px solid var(--rule)}
+  .cover h1{font-size:clamp(46px,10vw,76px);margin:28px 0 14px}
+  .cover .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--soft)}
+  .cover .dates{margin-top:36px;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+  .cover .line{width:56px;height:1px;background:var(--accent);margin:30px auto 0}
+
+  /* contents */
+  .toc{padding:64px 0 24px}
+  .toc h2{font-size:32px;margin:10px 0 22px}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{display:flex;align-items:baseline;gap:10px;padding:7px 0}
+  .toc li a{border:0}
+  .toc .n{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--accent);width:28px;flex:none}
+  .toc .dots{flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-5px)}
+  .toc .d{color:var(--soft);font-size:15px}
+
+  /* chapters */
+  .ch{padding:72px 0 8px}
+  .ch header{text-align:center;margin-bottom:30px}
+  .ch h2{font-size:clamp(36px,7vw,48px);margin:12px 0 12px}
+  .ch .intro{font-style:italic;color:var(--soft);max-width:480px;margin:0 auto}
+  .sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+  .sched li{display:grid;grid-template-columns:76px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--rule)}
+  .sched .t{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--accent);line-height:1.5}
+  .tip{margin:22px 0 0;padding:0 0 0 18px;border-left:2px solid var(--accent);font-style:italic;color:var(--soft);font-size:16px}
+
+  /* food & packing */
+  .food{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid var(--rule);padding-top:22px}
+  .food h3{font-size:24px;margin-bottom:8px}
+  .food ul{list-style:none;margin:0;padding:0}
+  .food li{padding:3px 0}
+  .pack{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;border-top:1px solid var(--rule)}
+  .pack label{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+  .pack input{accent-color:var(--accent);transform:translateY(2px)}
+  .pack input:checked + span{color:var(--soft);text-decoration:line-through}
+
+  footer{text-align:center;padding:80px 0 72px;color:var(--soft)}
+  footer p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;margin:16px 0 0}
+
+  @media (max-width:560px){
+    body{font-size:16px}
+    .sched li{grid-template-columns:62px 1fr;gap:12px}
+    .food{grid-template-columns:1fr;gap:18px}
+    .pack{grid-template-columns:1fr}
   }
-  .hero h1{margin:0 0 6px;font-size:clamp(28px,6vw,46px);line-height:1.15;letter-spacing:-.5px}
-  .hero p{margin:0;opacity:.92;font-size:18px}
-  .route{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center;font-weight:600}
-  .route span.pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px}
-  .countdown{margin-top:22px;font-size:15px;opacity:.95}
-  .countdown b{font-size:22px}
-
-  nav.toc{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
-  nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
-  nav.toc a{white-space:nowrap;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:8px;color:var(--muted)}
-  nav.toc a:hover{background:var(--bg);color:var(--ink)}
-
-  section{padding:36px 0 8px}
-  h2{font-size:26px;margin:0 0 14px}
-  h3{margin:0}
-  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-  .card small{color:var(--muted)}
-  .stat b{display:block;font-size:22px}
-
-  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:18px 0;overflow:hidden}
-  .day-head{display:flex;gap:14px;align-items:center;padding:16px 18px;border-left:6px solid var(--c)}
-  .day-num{flex:none;width:58px;height:58px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;text-align:center;line-height:1.1;font-weight:700}
-  .day-num small{display:block;font-weight:500;font-size:11px;opacity:.9}
-  .day-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
-  .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);margin-right:4px}
-  .dn{--c:var(--dn)} .ha{--c:var(--ha)} .hue{--c:var(--hue)}
-
-  ol.tl{list-style:none;margin:0;padding:4px 18px 14px 18px}
-  ol.tl li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
-  ol.tl li:first-child{border-top:0}
-  .t{font-variant-numeric:tabular-nums;font-weight:700;color:var(--c)}
-  .tl b{font-weight:650}
-  .tl .note{display:block;color:var(--muted);font-size:14px}
-  .map{font-size:13px;text-decoration:none;color:var(--c);white-space:nowrap}
-  .map:hover{text-decoration:underline}
-  .alt{margin:0 18px 16px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--gold) 10%,transparent);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);font-size:14px}
-  .alt b{color:var(--gold)}
-
-  .food h3{font-size:17px;margin-bottom:6px}
-  .food ul{margin:0;padding-left:18px}
-  .food li{margin:3px 0}
-
-  .check label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
-  .check input{margin-top:5px;width:18px;height:18px;accent-color:var(--dn)}
-  .check input:checked + span{text-decoration:line-through;color:var(--muted)}
-  .progress{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 12px}
-  .progress i{display:block;height:100%;background:var(--dn);width:0;transition:width .3s}
-
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.3px}
-  .scroll{overflow-x:auto}
-
-  footer{color:var(--muted);font-size:13px;padding:30px 0 50px;text-align:center}
-  @media print{nav.toc{display:none} .day{break-inside:avoid}}
+  @media print{.cover{min-height:auto}.ch{break-inside:avoid}}
 </style>
 </head>
 <body>
+<div class="page">
 
-<header class="hero">
-  <div class="wrap">
-    <h1>Đà Nẵng · Hội An · Huế</h1>
-    <p>5 đêm miền Trung đón Tết Dương lịch 2027 — tối 29/12/2026 đến sáng 03/01/2027</p>
-    <div class="route">
-      <span class="pill">✈️ Bay vào Đà Nẵng (DAD)</span> →
-      <span class="pill">🏮 Hội An (trong ngày)</span> →
-      <span class="pill">🎆 Giao thừa ở Đà Nẵng</span> →
-      <span class="pill">🚆 Tàu qua Hải Vân</span> →
-      <span class="pill">🏯 Huế</span> →
-      <span class="pill">✈️ Bay về từ Phú Bài (HUI)</span>
-    </div>
-    <div class="countdown" id="countdown"></div>
-  </div>
-</header>
-
-<nav class="toc"><div class="wrap">
-  <a href="#tongquan">Tổng quan</a>
-  <a href="#d0">29/12</a><a href="#d1">30/12</a><a href="#d2">31/12</a>
-  <a href="#d3">01/01</a><a href="#d4">02/01</a><a href="#d5">03/01</a>
-  <a href="#anuong">Ăn gì</a><a href="#dilai">Đi lại & ở</a><a href="#chuanbi">Chuẩn bị</a>
-</div></nav>
-
-<main class="wrap">
-
-<section id="tongquan">
-  <h2>Tổng quan</h2>
-  <div class="grid">
-    <div class="card stat"><small>Thời gian</small><b>5 đêm · 4 ngày rưỡi</b><small>Thứ Ba 29/12 → Chủ nhật 03/01</small></div>
-    <div class="card stat"><small>Ngủ ở đâu</small><b>3 Đà Nẵng · 2 Huế</b><small>Chỉ đổi khách sạn 1 lần</small></div>
-    <div class="card stat"><small>Thời tiết cuối tháng 12</small><b>~18–25°C, hay mưa</b><small>Huế lạnh và mưa nhiều hơn Đà Nẵng</small></div>
-    <div class="card stat"><small>Đỉnh điểm</small><b>Giao thừa ở Đà Nẵng</b><small>Tối 31/12, bờ sông Hàn</small></div>
-  </div>
-  <p style="color:var(--muted);font-size:14px;margin-top:14px">
-    Giá vé, giờ mở cửa và dịch vụ tàu, thuyền có thể thay đổi, nhất là dịp lễ. Nên kiểm tra lại trước khi đi một tuần.
-    Tên quán ăn chỉ để tham khảo: tới nơi cứ xem đánh giá trên Google Maps.
-  </p>
+<section class="cover">
+  <p class="label">Cẩm nang chuyến đi</p>
+  <h1>Đà Nẵng,<br>Hội An &amp; Huế</h1>
+  <p class="sub">Năm đêm dọc dải đất miền Trung</p>
+  <div class="line"></div>
+  <p class="dates">29.12.2026 — 03.01.2027</p>
 </section>
 
-<!-- ======================= NGÀY 0 ======================= -->
-<section id="d0" style="padding-top:12px">
-  <div class="day dn">
-    <div class="day-head">
-      <div class="day-num">29<small>TH 12</small></div>
-      <div><h3>Thứ Ba — Bay tối vào Đà Nẵng</h3>
-        <p><span class="tag">Đà Nẵng</span>Ngủ ở Đà Nẵng</p></div>
-    </div>
-    <ol class="tl">
-      <li><span class="t">Tối</span><div><b>Hạ cánh sân bay Đà Nẵng (DAD), nhận phòng</b>
-        <span class="note">Sân bay nằm ngay trong thành phố: đi Grab ra khu biển Mỹ Khê hoặc ven sông Hàn mất khoảng 10–15 phút.</span></div></li>
-      <li><span class="t">Khuya</span><div><b>Ăn đêm</b>: hải sản, ốc, bánh tráng cuốn thịt heo
-        <span class="note">Khu đường Hồ Nghinh / Võ Nguyên Giáp có nhiều quán mở muộn.</span>
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/h%E1%BA%A3i+s%E1%BA%A3n+H%E1%BB%93+Nghinh+%C4%90%C3%A0+N%E1%BA%B5ng">📍 Bản đồ</a></div></li>
-      <li><span class="t">Đêm</span><div><b>Dạo bờ sông Hàn</b>: cầu Rồng, cầu Tình Yêu, cá chép hoá rồng lên đèn
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/C%E1%BA%A7u+R%E1%BB%93ng+%C4%90%C3%A0+N%E1%BA%B5ng">📍 Bản đồ</a></div></li>
-    </ol>
-  </div>
+<nav class="toc">
+  <p class="label">Mục lục</p>
+  <h2>Hành trình</h2>
+  <ol>
+    <li><span class="n">I</span><a href="#d0">Đến Đà Nẵng</a><span class="dots"></span><span class="d">29.12</span></li>
+    <li><span class="n">II</span><a href="#d1">Một ngày ở phố Hội</a><span class="dots"></span><span class="d">30.12</span></li>
+    <li><span class="n">III</span><a href="#d2">Đà Nẵng &amp; đêm giao thừa</a><span class="dots"></span><span class="d">31.12</span></li>
+    <li><span class="n">IV</span><a href="#d3">Theo đường tàu ra Huế</a><span class="dots"></span><span class="d">01.01</span></li>
+    <li><span class="n">V</span><a href="#d4">Kinh thành Huế</a><span class="dots"></span><span class="d">02.01</span></li>
+    <li><span class="n">VI</span><a href="#d5">Trở về</a><span class="dots"></span><span class="d">03.01</span></li>
+    <li><span class="n">·</span><a href="#an">Ẩm thực</a><span class="dots"></span><span class="d"></span></li>
+    <li><span class="n">·</span><a href="#do">Hành trang</a><span class="dots"></span><span class="d"></span></li>
+  </ol>
+</nav>
+
+<section class="ch" id="d0">
+  <header>
+    <p class="label">Chương I · Thứ Ba, 29.12</p>
+    <h2>Đến Đà Nẵng</h2>
+    <p class="intro">Chuyến bay tối hạ cánh giữa lòng thành phố biển, chỉ mười lăm phút là tới khách sạn.</p>
+  </header>
+  <ul class="sched">
+    <li><span class="t">Tối</span><span>Hạ cánh, nhận phòng</span></li>
+    <li><span class="t">Khuya</span><span>Hải sản trên <a target="_blank" href="https://www.google.com/maps/search/h%E1%BA%A3i+s%E1%BA%A3n+H%E1%BB%93+Nghinh+%C4%90%C3%A0+N%E1%BA%B5ng">đường Hồ Nghinh</a></span></li>
+    <li><span class="t">Đêm</span><span>Dạo bờ sông Hàn, <a target="_blank" href="https://www.google.com/maps/search/C%E1%BA%A7u+R%E1%BB%93ng+%C4%90%C3%A0+N%E1%BA%B5ng">cầu Rồng</a></span></li>
+  </ul>
 </section>
 
-<!-- ======================= NGÀY 1 ======================= -->
-<section id="d1" style="padding-top:0">
-  <div class="day ha">
-    <div class="day-head">
-      <div class="day-num">30<small>TH 12</small></div>
-      <div><h3>Thứ Tư — Đi Hội An trong ngày, tối về Đà Nẵng</h3>
-        <p><span class="tag">Hội An</span><span class="tag" style="--c:var(--dn)">Đà Nẵng</span>Ngủ ở Đà Nẵng</p></div>
-    </div>
-    <ol class="tl">
-      <li><span class="t">07:00</span><div><b>Ăn sáng mì Quảng</b> ở Đà Nẵng
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/m%C3%AC+Qu%E1%BA%A3ng+%C4%90%C3%A0+N%E1%BA%B5ng">📍 Bản đồ</a></div></li>
-      <li><span class="t">08:00</span><div><b>Ngũ Hành Sơn</b>: leo núi Thuỷ Sơn, vào động Huyền Không
-        <span class="note">Nằm trên đường đi Hội An. Đi giày bám, đá trơn khi mưa. Có thang máy lên núi.</span>
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/Ng%C5%A9+H%C3%A0nh+S%C6%A1n">📍 Bản đồ</a></div></li>
-      <li><span class="t">10:00</span><div><b>Phố cổ Hội An buổi sáng</b>: Chùa Cầu, hội quán Phúc Kiến, nhà cổ Tấn Ký, tường vàng đường Trần Phú
-        <span class="note">Từ Ngũ Hành Sơn vào khoảng 25–30 phút. Mua vé tham quan phố cổ: một vé xem được vài điểm.</span>
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/Ch%C3%B9a+C%E1%BA%A7u+H%E1%BB%99i+An">📍 Bản đồ</a></div></li>
-      <li><span class="t">12:00</span><div><b>Ăn trưa</b>: cao lầu, cơm gà, bánh bao bánh vạc. Ăn vặt thêm bánh mì Hội An
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/b%C3%A1nh+m%C3%AC+H%E1%BB%99i+An">📍 Bánh mì</a></div></li>
-      <li><span class="t">13:30</span><div><b>Cà phê nghỉ trưa</b> ven sông Hoài hoặc trên tầng thượng nhìn mái ngói phố cổ</div></li>
-      <li><span class="t">15:00</span><div><b>Rừng dừa Bảy Mẫu</b> (đi thuyền thúng) <i>hoặc</i> <b>làng rau Trà Quế</b> (đạp xe qua ruộng)
-        <span class="note">Thuyền thúng có thể tạm ngừng nếu nước lên sau mưa lớn.</span>
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/R%E1%BB%ABng+d%E1%BB%ABa+B%E1%BA%A3y+M%E1%BA%ABu">📍 Bảy Mẫu</a> ·
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/L%C3%A0ng+rau+Tr%C3%A0+Qu%E1%BA%BF">📍 Trà Quế</a></div></li>
-      <li><span class="t">17:30</span><div><b>Phố cổ lên đèn</b>: thả đèn hoa đăng trên sông Hoài, dạo chợ đêm Nguyễn Hoàng
-        <span class="note">Đèn lồng sáng khoảng 17:30–18:00, là lúc Hội An đẹp nhất. Rất nên nán lại tới lúc này rồi mới về.</span></div></li>
-      <li><span class="t">19:00</span><div><b>Về Đà Nẵng</b> bằng Grab hoặc xe thuê (khoảng 40–50 phút)</div></li>
-      <li><span class="t">20:00</span><div><b>Tối ở Đà Nẵng</b>: ăn tối, rồi đi chợ đêm Sơn Trà hoặc ngồi cà phê ven sông Hàn
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/Ch%E1%BB%A3+%C4%91%C3%AAm+S%C6%A1n+Tr%C3%A0">📍 Chợ đêm</a></div></li>
-    </ol>
-    <div class="alt"><b>Mẹo:</b> thuê một xe riêng cả ngày (Đà Nẵng → Ngũ Hành Sơn → Hội An → về Đà Nẵng) thì không phải gọi Grab lẻ nhiều lần, và buổi tối ở Hội An không lo khó gọi xe về.</div>
-  </div>
+<section class="ch" id="d1">
+  <header>
+    <p class="label">Chương II · Thứ Tư, 30.12</p>
+    <h2>Một ngày ở phố Hội</h2>
+    <p class="intro">Ghé Ngũ Hành Sơn trên đường đi, rồi để phố cổ dẫn lối từ sáng tới lúc đèn lồng thắp sáng.</p>
+  </header>
+  <ul class="sched">
+    <li><span class="t">07:00</span><span>Mì Quảng</span></li>
+    <li><span class="t">08:00</span><span><a target="_blank" href="https://www.google.com/maps/search/Ng%C5%A9+H%C3%A0nh+S%C6%A1n">Ngũ Hành Sơn</a>, động Huyền Không</span></li>
+    <li><span class="t">10:00</span><span>Phố cổ Hội An, <a target="_blank" href="https://www.google.com/maps/search/Ch%C3%B9a+C%E1%BA%A7u+H%E1%BB%99i+An">Chùa Cầu</a></span></li>
+    <li><span class="t">12:00</span><span>Cao lầu, cơm gà, bánh mì</span></li>
+    <li><span class="t">15:00</span><span>Thuyền thúng ở <a target="_blank" href="https://www.google.com/maps/search/R%E1%BB%ABng+d%E1%BB%ABa+B%E1%BA%A3y+M%E1%BA%ABu">rừng dừa Bảy Mẫu</a></span></li>
+    <li><span class="t">17:30</span><span>Phố cổ lên đèn, thả hoa đăng trên sông Hoài</span></li>
+    <li><span class="t">19:00</span><span>Về Đà Nẵng</span></li>
+    <li><span class="t">20:00</span><span><a target="_blank" href="https://www.google.com/maps/search/Ch%E1%BB%A3+%C4%91%C3%AAm+S%C6%A1n+Tr%C3%A0">Chợ đêm Sơn Trà</a></span></li>
+  </ul>
+  <p class="tip">Thuê một xe riêng cả ngày để buổi tối rời Hội An không phải chờ xe.</p>
 </section>
 
-<!-- ======================= NGÀY 2 ======================= -->
-<section id="d2" style="padding-top:0">
-  <div class="day dn">
-    <div class="day-head">
-      <div class="day-num">31<small>TH 12</small></div>
-      <div><h3>Thứ Năm — Trọn ngày Đà Nẵng &amp; đêm Giao thừa</h3>
-        <p><span class="tag">Đà Nẵng</span>Ngủ ở Đà Nẵng</p></div>
-    </div>
-    <ol class="tl">
-      <li><span class="t">06:00</span><div><b>Bình minh biển Mỹ Khê</b> <span class="note">Tuỳ thích, nếu trời không mưa.</span></div></li>
-      <li><span class="t">07:30</span><div><b>Ăn sáng</b>: bún chả cá hoặc bánh mì</div></li>
-      <li><span class="t">08:30</span><div><b>Bán đảo Sơn Trà, chùa Linh Ứng</b>: tượng Quan Âm cao nhất Việt Nam, nhìn ra cả vịnh Đà Nẵng
-        <span class="note">Nếu trời quang thì chạy lên đỉnh Bàn Cờ. Có thể gặp voọc chà vá chân nâu.</span>
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/Ch%C3%B9a+Linh+%E1%BB%A8ng+S%C6%A1n+Tr%C3%A0">📍 Bản đồ</a></div></li>
-      <li><span class="t">12:00</span><div><b>Ăn trưa</b>: bánh tráng cuốn thịt heo, bánh xèo, nem lụi</div></li>
-      <li><span class="t">13:30</span><div><b>Về khách sạn nghỉ trưa</b>, giữ sức cho đêm nay</div></li>
-      <li><span class="t">15:30</span><div><b>Chợ Hàn / chợ Cồn</b>: ăn vặt, mua đặc sản (chả bò, mực rim, tré)
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/Ch%E1%BB%A3+C%E1%BB%93n+%C4%90%C3%A0+N%E1%BA%B5ng">📍 Chợ Cồn</a> ·
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/Ch%E1%BB%A3+H%C3%A0n+%C4%90%C3%A0+N%E1%BA%B5ng">📍 Chợ Hàn</a></div></li>
-      <li><span class="t">18:00</span><div><b>Ăn tối hải sản sớm</b>: đặt bàn trước, vì tối 31/12 quán nào cũng đông</div></li>
-      <li><span class="t">21:00</span><div><b>🎆 Đếm ngược ở bờ sông Hàn / cầu Rồng</b>
-        <span class="note">Nên ra sớm chọn chỗ đứng. Có bắn pháo hoa hay không thì xem thông báo của thành phố trước vài ngày.
-        Gần nửa đêm rất đông và khó gọi Grab: chọn khách sạn đi bộ được ra sông là tiện nhất. Giữ điện thoại, ví cẩn thận.</span>
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/C%E1%BA%A7u+R%E1%BB%93ng+%C4%90%C3%A0+N%E1%BA%B5ng">📍 Bản đồ</a></div></li>
-    </ol>
-    <div class="alt"><b>Phương án khác: Bà Nà Hills (sáng tới chiều).</b> Tháng 12 trên Bà Nà hay có sương mù dày và khoảng 12–17°C, nhiều khi lên tới nơi không thấy gì.
-      Chỉ đi nếu dự báo hôm đó nắng, và về trước 16:00 để còn sức đi giao thừa. Khi đó bỏ Sơn Trà, hoặc ghé nhanh chùa Linh Ứng sáng 30/12 trước khi đi Hội An.</div>
-  </div>
+<section class="ch" id="d2">
+  <header>
+    <p class="label">Chương III · Thứ Năm, 31.12</p>
+    <h2>Đà Nẵng &amp; đêm giao thừa</h2>
+    <p class="intro">Bình minh trên biển, trưa trên bán đảo, và đêm cuối năm bên dòng sông Hàn.</p>
+  </header>
+  <ul class="sched">
+    <li><span class="t">06:00</span><span>Bình minh biển Mỹ Khê</span></li>
+    <li><span class="t">08:30</span><span>Bán đảo Sơn Trà, <a target="_blank" href="https://www.google.com/maps/search/Ch%C3%B9a+Linh+%E1%BB%A8ng+S%C6%A1n+Tr%C3%A0">chùa Linh Ứng</a></span></li>
+    <li><span class="t">12:00</span><span>Bánh tráng cuốn thịt heo</span></li>
+    <li><span class="t">13:30</span><span>Nghỉ trưa</span></li>
+    <li><span class="t">15:30</span><span><a target="_blank" href="https://www.google.com/maps/search/Ch%E1%BB%A3+C%E1%BB%93n+%C4%90%C3%A0+N%E1%BA%B5ng">Chợ Cồn</a>, chợ Hàn</span></li>
+    <li><span class="t">18:00</span><span>Bữa tối hải sản</span></li>
+    <li><span class="t">21:00</span><span>Đếm ngược bên <a target="_blank" href="https://www.google.com/maps/search/C%E1%BA%A7u+R%E1%BB%93ng+%C4%90%C3%A0+N%E1%BA%B5ng">cầu Rồng</a></span></li>
+  </ul>
+  <p class="tip">Đặt bàn tối 31.12 từ trước, và ở khách sạn đi bộ được ra sông.</p>
 </section>
 
-<!-- ======================= NGÀY 3 ======================= -->
-<section id="d3" style="padding-top:0">
-  <div class="day hue">
-    <div class="day-head">
-      <div class="day-num">01<small>TH 1</small></div>
-      <div><h3>Thứ Sáu — Tàu hoả Đà Nẵng → Huế qua Hải Vân</h3>
-        <p><span class="tag" style="--c:var(--dn)">Tàu hoả</span><span class="tag">Huế</span>Ngủ ở Huế</p></div>
-    </div>
-    <ol class="tl">
-      <li><span class="t">Sáng</span><div><b>Ngủ nướng sau giao thừa, trả phòng, ra ga Đà Nẵng</b>
-        <span class="note">Có mặt ở ga trước giờ tàu chạy khoảng 30 phút.</span>
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/Ga+%C4%90%C3%A0+N%E1%BA%B5ng">📍 Ga Đà Nẵng</a></div></li>
-      <li><span class="t">🚆</span><div><b>Tàu chạy men biển qua đèo Hải Vân, Lăng Cô</b> (khoảng 2,5–3 tiếng)
-        <span class="note">Đi hướng ra Huế thì <b>biển nằm bên phải</b>: chọn ghế bên phải, cạnh cửa sổ. Đoạn đẹp nhất là khoảng 1 tiếng đầu sau khi rời Đà Nẵng.</span></div></li>
-      <li><span class="t">Trưa</span><div><b>Tới ga Huế, nhận phòng</b>, ăn trưa cơm hến hoặc bún bò
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/Ga+Hu%E1%BA%BF">📍 Ga Huế</a></div></li>
-      <li><span class="t">16:00</span><div><b>Chùa Thiên Mụ</b>, ngắm hoàng hôn trên sông Hương
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/Ch%C3%B9a+Thi%C3%AAn+M%E1%BB%A5">📍 Bản đồ</a></div></li>
-      <li><span class="t">19:00</span><div><b>Ăn tối</b>: bánh khoái, nem lụi, rồi ăn chè Huế</div></li>
-      <li><span class="t">20:00</span><div><b>Nghe ca Huế trên thuyền rồng sông Hương</b>, dạo cầu Trường Tiền và phố đi bộ
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/c%E1%BA%A7u+Tr%C6%B0%E1%BB%9Dng+Ti%E1%BB%81n">📍 Bản đồ</a></div></li>
-    </ol>
-    <div class="alt"><b>Vé tàu:</b> dịp Tết Dương lịch nên mua sớm trên dsvn.vn hoặc ứng dụng Đường sắt Việt Nam. Ngoài tàu Thống Nhất còn có tàu du lịch chạy riêng chặng Đà Nẵng – Huế
-      (có toa ngồi ngắm cảnh, phục vụ đồ ăn uống). Kiểm tra giờ chạy dịp lễ trước khi đặt.</div>
+<section class="ch" id="d3">
+  <header>
+    <p class="label">Chương IV · Thứ Sáu, 01.01</p>
+    <h2>Theo đường tàu ra Huế</h2>
+    <p class="intro">Ngày đầu năm, đoàn tàu men theo vách đèo Hải Vân, một bên là núi, một bên là biển.</p>
+  </header>
+  <ul class="sched">
+    <li><span class="t">Sáng</span><span>Tàu hoả từ <a target="_blank" href="https://www.google.com/maps/search/Ga+%C4%90%C3%A0+N%E1%BA%B5ng">ga Đà Nẵng</a> ra Huế</span></li>
+    <li><span class="t">Trưa</span><span>Nhận phòng, cơm hến</span></li>
+    <li><span class="t">16:00</span><span><a target="_blank" href="https://www.google.com/maps/search/Ch%C3%B9a+Thi%C3%AAn+M%E1%BB%A5">Chùa Thiên Mụ</a>, hoàng hôn sông Hương</span></li>
+    <li><span class="t">19:00</span><span>Bánh khoái, chè Huế</span></li>
+    <li><span class="t">20:00</span><span>Ca Huế trên thuyền rồng</span></li>
+  </ul>
+  <p class="tip">Chọn ghế bên phải, cạnh cửa sổ, để ngắm biển suốt đoạn qua đèo.</p>
+</section>
+
+<section class="ch" id="d4">
+  <header>
+    <p class="label">Chương V · Thứ Bảy, 02.01</p>
+    <h2>Kinh thành Huế</h2>
+    <p class="intro">Một ngày giữa cung điện và lăng tẩm của triều Nguyễn.</p>
+  </header>
+  <ul class="sched">
+    <li><span class="t">07:00</span><span>Bún bò Huế</span></li>
+    <li><span class="t">08:00</span><span><a target="_blank" href="https://www.google.com/maps/search/%C4%90%E1%BA%A1i+N%E1%BB%99i+Hu%E1%BA%BF">Đại Nội</a></span></li>
+    <li><span class="t">11:30</span><span>Bánh bèo, bánh nậm, bánh bột lọc</span></li>
+    <li><span class="t">13:30</span><span><a target="_blank" href="https://www.google.com/maps/search/L%C4%83ng+Kh%E1%BA%A3i+%C4%90%E1%BB%8Bnh">Lăng Khải Định</a></span></li>
+    <li><span class="t">15:00</span><span><a target="_blank" href="https://www.google.com/maps/search/L%C4%83ng+Minh+M%E1%BA%A1ng">Lăng Minh Mạng</a></span></li>
+    <li><span class="t">17:00</span><span><a target="_blank" href="https://www.google.com/maps/search/Ch%E1%BB%A3+%C4%90%C3%B4ng+Ba">Chợ Đông Ba</a>, mua quà</span></li>
+    <li><span class="t">19:00</span><span>Bữa tối cuối chuyến</span></li>
+  </ul>
+</section>
+
+<section class="ch" id="d5">
+  <header>
+    <p class="label">Chương VI · Chủ nhật, 03.01</p>
+    <h2>Trở về</h2>
+  </header>
+  <ul class="sched">
+    <li><span class="t">Sáng</span><span><a target="_blank" href="https://www.google.com/maps/search/S%C3%A2n+bay+Ph%C3%BA+B%C3%A0i">Sân bay Phú Bài</a>, bay về</span></li>
+  </ul>
+</section>
+
+<section class="ch" id="an">
+  <header>
+    <p class="label">Phụ lục</p>
+    <h2>Ẩm thực</h2>
+  </header>
+  <div class="food">
+    <div><h3>Đà Nẵng</h3><ul><li>Mì Quảng</li><li>Bánh tráng cuốn thịt heo</li><li>Bún chả cá</li><li>Hải sản</li></ul></div>
+    <div><h3>Hội An</h3><ul><li>Cao lầu</li><li>Cơm gà</li><li>Bánh mì</li><li>Bánh bao bánh vạc</li></ul></div>
+    <div><h3>Huế</h3><ul><li>Bún bò Huế</li><li>Cơm hến</li><li>Bánh bèo, nậm, lọc</li><li>Chè Huế</li></ul></div>
   </div>
 </section>
 
-<!-- ======================= NGÀY 4 ======================= -->
-<section id="d4" style="padding-top:0">
-  <div class="day hue">
-    <div class="day-head">
-      <div class="day-num">02<small>TH 1</small></div>
-      <div><h3>Thứ Bảy — Kinh thành &amp; lăng tẩm</h3>
-        <p><span class="tag">Huế</span>Ngủ ở Huế</p></div>
-    </div>
-    <ol class="tl">
-      <li><span class="t">07:00</span><div><b>Bún bò Huế</b> chính gốc
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/b%C3%BAn+b%C3%B2+Hu%E1%BA%BF">📍 Bản đồ</a></div></li>
-      <li><span class="t">08:00</span><div><b>Đại Nội (Hoàng thành Huế)</b>: Ngọ Môn, điện Thái Hoà, Tử Cấm Thành, Thế Miếu. Nên dành khoảng 3 tiếng.
-        <span class="note">Có thể thuê áo dài, áo nhật bình để chụp ảnh. Mua vé combo nếu đi cả lăng.</span>
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/%C4%90%E1%BA%A1i+N%E1%BB%99i+Hu%E1%BA%BF">📍 Bản đồ</a></div></li>
-      <li><span class="t">11:30</span><div><b>Ăn trưa</b>: cơm hến, bánh bèo, bánh nậm, bánh bột lọc</div></li>
-      <li><span class="t">13:30</span><div><b>Lăng Khải Định</b>: nội thất khảm sành sứ rất cầu kỳ
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/L%C4%83ng+Kh%E1%BA%A3i+%C4%90%E1%BB%8Bnh">📍 Bản đồ</a></div></li>
-      <li><span class="t">15:00</span><div><b>Lăng Minh Mạng</b> (uy nghi, nhiều hồ) <i>hoặc</i> <b>lăng Tự Đức</b> (gần trung tâm hơn, thơ mộng)
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/L%C4%83ng+Minh+M%E1%BA%A1ng">📍 Minh Mạng</a> ·
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/L%C4%83ng+T%E1%BB%B1+%C4%90%E1%BB%A9c">📍 Tự Đức</a></div></li>
-      <li><span class="t">17:00</span><div><b>Chợ Đông Ba</b>: mua mè xửng, tôm chua, trà cung đình, nón lá
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/Ch%E1%BB%A3+%C4%90%C3%B4ng+Ba">📍 Bản đồ</a></div></li>
-      <li><span class="t">19:00</span><div><b>Bữa tối cuối chuyến</b>, rồi <b>soạn đồ</b> và ngủ sớm vì sáng mai bay</div></li>
-    </ol>
-    <div class="alt"><b>Nếu trời mưa to:</b> ở lại lâu hơn trong Đại Nội (nhiều chỗ có mái che), ghé Bảo tàng Cổ vật Cung đình Huế, chỉ đi một lăng gần là lăng Tự Đức.</div>
+<section class="ch" id="do">
+  <header>
+    <p class="label">Phụ lục</p>
+    <h2>Hành trang</h2>
+  </header>
+  <div class="pack">
+    <label><input type="checkbox" data-k="i1"><span>Vé máy bay</span></label>
+    <label><input type="checkbox" data-k="i2"><span>Khách sạn Đà Nẵng, 3 đêm</span></label>
+    <label><input type="checkbox" data-k="i3"><span>Khách sạn Huế, 2 đêm</span></label>
+    <label><input type="checkbox" data-k="i4"><span>Vé tàu Đà Nẵng → Huế</span></label>
+    <label><input type="checkbox" data-k="i5"><span>Bàn ăn tối 31.12</span></label>
+    <label><input type="checkbox" data-k="i6"><span>Áo khoác mỏng</span></label>
+    <label><input type="checkbox" data-k="i7"><span>Áo mưa, ô</span></label>
+    <label><input type="checkbox" data-k="i8"><span>CCCD</span></label>
   </div>
 </section>
 
-<!-- ======================= NGÀY 5 ======================= -->
-<section id="d5" style="padding-top:0">
-  <div class="day hue">
-    <div class="day-head">
-      <div class="day-num">03<small>TH 1</small></div>
-      <div><h3>Chủ nhật — Bay về từ Huế</h3>
-        <p><span class="tag">Sân bay Phú Bài (HUI)</span></p></div>
-    </div>
-    <ol class="tl">
-      <li><span class="t">−2h</span><div><b>Trả phòng, đi sân bay Phú Bài</b>
-        <span class="note">Cách trung tâm khoảng 15 km, mất 25–30 phút. Có mặt ở sân bay trước giờ bay 1,5 tiếng, vì là cuối kỳ nghỉ lễ nên sẽ đông.</span>
-        <a class="map" target="_blank" href="https://www.google.com/maps/search/S%C3%A2n+bay+Ph%C3%BA+B%C3%A0i">📍 Bản đồ</a></div></li>
-      <li><span class="t">✈️</span><div><b>Bay về</b>. Hết chuyến 🎉</div></li>
-    </ol>
-  </div>
-</section>
+<footer>
+  <p class="orn">◆ ◆ ◆</p>
+  <p>Chúc một chuyến đi trọn vẹn.</p>
+</footer>
 
-<!-- ======================= ĂN GÌ ======================= -->
-<section id="anuong">
-  <h2>Ăn gì ở đâu</h2>
-  <div class="grid food">
-    <div class="card dn" style="border-top:4px solid var(--c)"><h3>Đà Nẵng</h3><ul>
-      <li>Mì Quảng</li><li>Bánh tráng cuốn thịt heo</li><li>Bún chả cá</li><li>Hải sản ven biển</li><li>Bánh xèo, nem lụi</li></ul></div>
-    <div class="card ha" style="border-top:4px solid var(--c)"><h3>Hội An</h3><ul>
-      <li>Cao lầu</li><li>Cơm gà</li><li>Bánh mì</li><li>Bánh bao bánh vạc (hoa hồng trắng)</li><li>Nước mót, chè bắp</li></ul></div>
-    <div class="card hue" style="border-top:4px solid var(--c)"><h3>Huế</h3><ul>
-      <li>Bún bò Huế</li><li>Cơm hến</li><li>Bánh bèo, nậm, bột lọc</li><li>Bánh khoái, nem lụi</li><li>Chè Huế, cà phê muối</li></ul></div>
-  </div>
-</section>
-
-<!-- ======================= ĐI LẠI & Ở ======================= -->
-<section id="dilai">
-  <h2>Đi lại &amp; chỗ ở</h2>
-  <div class="card scroll">
-    <table>
-      <tr><th>Chặng</th><th>Cách đi</th><th>Thời gian</th></tr>
-      <tr><td>Sân bay DAD → biển Mỹ Khê</td><td>Grab / taxi</td><td>10–15 phút</td></tr>
-      <tr><td>Đà Nẵng → Hội An</td><td>Đi về trong ngày 30/12: Grab, hoặc thuê xe cả ngày kết hợp Ngũ Hành Sơn</td><td>40–50 phút mỗi chiều</td></tr>
-      <tr><td>Đà Nẵng → Huế (01/01)</td><td>Tàu hoả từ ga Đà Nẵng tới ga Huế, chạy qua đèo Hải Vân</td><td>2,5–3 giờ</td></tr>
-      <tr><td>Đi lại trong Huế</td><td>Grab, xích lô quanh Đại Nội, hoặc thuê xe máy đi lăng</td><td>—</td></tr>
-      <tr><td>Huế → sân bay HUI</td><td>Grab / taxi</td><td>25–30 phút</td></tr>
-    </table>
-  </div>
-  <div class="grid" style="margin-top:14px">
-    <div class="card"><small>Đêm 29, 30 & 31/12</small><br><b>Đà Nẵng</b>: ven sông Hàn (quận Hải Châu hoặc bờ Sơn Trà) để đêm giao thừa đi bộ ra cầu Rồng được, gần cả sân bay và ga tàu</div>
-    <div class="card"><small>Đêm 01 & 02/01</small><br><b>Huế</b>: bờ nam sông Hương (quanh Lê Lợi, Phạm Ngũ Lão), gần phố đi bộ</div>
-  </div>
-</section>
-
-<!-- ======================= CHUẨN BỊ ======================= -->
-<section id="chuanbi">
-  <h2>Chuẩn bị</h2>
-  <div class="grid">
-    <div class="card check" id="checklist">
-      <h3 style="margin-bottom:4px">Việc cần đặt trước</h3>
-      <div class="progress"><i id="bar"></i></div>
-      <label><input type="checkbox" data-k="b1"><span>Vé máy bay chiều đi (tối 29/12, vào DAD) và chiều về (sáng 03/01, từ HUI)</span></label>
-      <label><input type="checkbox" data-k="b2"><span>Khách sạn Đà Nẵng, 3 đêm 29, 30 & 31/12 (dịp lễ, giá tăng và nhanh hết phòng)</span></label>
-      <label><input type="checkbox" data-k="b4"><span>Khách sạn Huế, đêm 01 & 02/01</span></label>
-      <label><input type="checkbox" data-k="b5"><span>Vé tàu Đà Nẵng → Huế ngày 01/01, ghế bên phải cạnh cửa sổ</span></label>
-      <label><input type="checkbox" data-k="b6"><span>Bàn ăn tối giao thừa 31/12 ở Đà Nẵng</span></label>
-      <label><input type="checkbox" data-k="b7"><span>Xem dự báo thời tiết trước 3 ngày, chốt có đi Bà Nà hay không</span></label>
-      <small>Tích chọn được lưu trên trình duyệt của máy này.</small>
-    </div>
-    <div class="card check" id="packlist">
-      <h3 style="margin-bottom:4px">Mang theo</h3>
-      <div class="progress"><i id="bar2"></i></div>
-      <label><input type="checkbox" data-k="p1"><span>Áo khoác gió / áo ấm mỏng (Bà Nà, Sơn Trà, tối ở Huế)</span></label>
-      <label><input type="checkbox" data-k="p2"><span>Áo mưa, ô gấp</span></label>
-      <label><input type="checkbox" data-k="p3"><span>Giày bám đường, chịu được nước</span></label>
-      <label><input type="checkbox" data-k="p4"><span>CCCD (bắt buộc khi bay và nhận phòng)</span></label>
-      <label><input type="checkbox" data-k="p5"><span>Sạc dự phòng, sạc điện thoại</span></label>
-      <label><input type="checkbox" data-k="p6"><span>Đồ lịch sự khi vào chùa và Đại Nội (che vai, che gối)</span></label>
-      <label><input type="checkbox" data-k="p7"><span>Ít tiền mặt cho quán nhỏ, vé thuyền, gửi xe</span></label>
-      <label><input type="checkbox" data-k="p8"><span>Thuốc cá nhân, thuốc say xe</span></label>
-    </div>
-  </div>
-  <div class="card" style="margin-top:14px">
-    <h3 style="margin-bottom:6px">Lưu ý</h3>
-    <ul style="margin:0;padding-left:18px">
-      <li>Cuối tháng 12 là cuối mùa mưa miền Trung: luôn có phương án trong nhà, đừng xếp lịch quá kín.</li>
-      <li>Tour Cù Lao Chàm thường ngừng hoặc dễ huỷ vì sóng to mùa này, nên không đưa vào lịch.</li>
-      <li>Tối 31/12 ở bờ sông Hàn rất đông: hẹn trước một điểm gặp nếu lạc nhau.</li>
-      <li>Số khẩn cấp: <b>113</b> công an · <b>114</b> cứu hoả · <b>115</b> cấp cứu.</li>
-    </ul>
-  </div>
-</section>
-
-</main>
-
-<footer>Chúc chuyến đi vui vẻ 🌏 · Đà Nẵng – Hội An – Huế · 29/12/2026 – 03/01/2027</footer>
-
+</div>
 <script>
-  // Countdown to departure (evening of 29/12/2026, Vietnam time)
-  (function(){
-    const el = document.getElementById('countdown');
-    const start = new Date('2026-12-29T18:00:00+07:00');
-    const end = new Date('2027-01-03T12:00:00+07:00');
-    function tick(){
-      const now = new Date();
-      if (now < start){
-        const ms = start - now, d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5);
-        el.innerHTML = 'Còn <b>' + d + '</b> ngày <b>' + h + '</b> giờ nữa là lên đường';
-      } else if (now < end){
-        el.innerHTML = '🧳 <b>Đang đi chơi!</b>';
-        const vn = new Date(now.getTime() + 7*36e5);
-        const key = vn.toISOString().slice(5,10);
-        const map = {'12-29':'d0','12-30':'d1','12-31':'d2','01-01':'d3','01-02':'d4','01-03':'d5'};
-        if (map[key]) { const n = document.querySelector('#'+map[key]+' .day'); n.style.boxShadow='0 0 0 3px var(--gold)'; }
-      } else {
-        el.innerHTML = 'Chuyến đi đã kết thúc. Hẹn chuyến sau ✨';
-      }
-    }
-    tick(); setInterval(tick, 60000);
-  })();
-
-  // Checklists saved in localStorage
-  (function(){
-    const KEY = 'trip-dn-hue-checks';
-    let s = {}; try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){}
-    const boxes = document.querySelectorAll('.check input[type=checkbox]');
-    function update(){
-      [['checklist','bar'],['packlist','bar2']].forEach(([list,bar])=>{
-        const all = document.querySelectorAll('#'+list+' input'), on = [...all].filter(b=>b.checked).length;
-        document.getElementById(bar).style.width = (100*on/all.length)+'%';
-      });
-    }
-    boxes.forEach(b=>{
-      b.checked = !!s[b.dataset.k];
-      b.addEventListener('change', ()=>{ s[b.dataset.k]=b.checked; try{localStorage.setItem(KEY, JSON.stringify(s));}catch(e){} update(); });
-    });
-    update();
-  })();
+(function(){
+  const KEY='trip-dn-hue-guide';let s={};try{s=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+  document.querySelectorAll('.pack input').forEach(b=>{
+    b.checked=!!s[b.dataset.k];
+    b.addEventListener('change',()=>{s[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}});
+  });
+})();
 </script>
 </body>
 </html>
